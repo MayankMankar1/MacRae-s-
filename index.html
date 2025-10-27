@@ -1,0 +1,1102 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MacRAE'S</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Lora:wght@500;700&family=SUSE:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#0f1724;
+      --muted:#64798a;
+      --primary:#58A6FF; /* light blue */
+      --primary-2:#2F8FFF; /* slightly deeper */
+      --accent-blue:#AEE1FF; /* very light accent */
+      --radius:12px;
+      --container:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;font-size:16px;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased}
+    /* Set whole page background to white */
+    body{
+      background: #fff;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* Header */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;transition:all .22s ease;display:flex;align-items:center;backdrop-filter:blur(6px)}
+  header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;width:100%}
+  /* Remove almost all gap between header and hero */
+  body > main {margin-top: 0;}
+    /* Light-blue top bar when at top of page */
+    header.transparent{
+      background: linear-gradient(180deg,#eaf6ff 0%,rgba(255,255,255,0.92) 100%);
+      border-bottom:0;
+      box-shadow:0 6px 22px rgba(20,60,120,0.04)
+    }
+    header.solid{
+      background:rgba(255,255,255,0.98);
+      border-bottom:1px solid rgba(0,0,0,.06);
+      box-shadow:0 6px 18px rgba(20,20,20,0.03)
+    }
+  .nav{display:flex;align-items:center;font-weight:500}
+  /* pill container behind nav links to emulate MacRAE'S theme */
+  .nav-pill{display:flex;gap:14px;align-items:center;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#eaf6ff 0%,#fff 100%);border:1px solid rgba(20,20,20,.04);box-shadow:0 6px 18px rgba(20,20,30,.04);} 
+  .nav-pill a{padding:6px 8px;border-radius:8px;color:var(--fg);font-weight:600}
+  .nav-pill a[aria-current="page"]{background:transparent;color:var(--primary)}
+  .logo{display:flex;align-items:center;gap:8px}
+
+  /* Header CTA: scoped animation that slides a white overlay up on hover (text becomes black) */
+  header .cta{position:relative;overflow:hidden;background:var(--primary);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;display:inline-block}
+  header .cta span{position:relative;z-index:2;display:inline-block;transition:color .22s ease}
+  header .cta::before{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;background:#ffffff;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.9,.2,1);z-index:1}
+  header .cta:hover::before{transform:translateY(0)}
+  header .cta:hover span{color:var(--fg)}
+  /* make hover faster on touch by reducing transform time for mobile devices */
+  @media(hover:none){header .cta::before{transition-duration:.18s}}
+
+  /* Global CTA (buttons used elsewhere) - keep header animation scoped to header */
+  .cta{background:var(--primary);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;transition:filter .15s,color .15s;display:inline-block;text-decoration:none}
+  .cta:hover{filter:brightness(.95)}
+
+  /* Section boxed backgrounds (different subtle gradients for variety) */
+  .section .section-box{border-radius:24px;padding:36px;background:linear-gradient(180deg,#f7fbff 0%,#eaf6ff 100%);box-shadow:0 20px 40px rgba(20,20,30,.04);transition:transform .35s,box-shadow .35s;}
+  .section .section-box:hover {transform:translateY(-8px);box-shadow:0 30px 60px rgba(25,25,70,.08);}
+  /* slightly stronger/more visible gradients (moderately darker) */
+  .section--case-study .section-box{background:linear-gradient(180deg,#eaf6ff 0%,#fff 100%)}
+  .section--testimonials .section-box{background:linear-gradient(180deg,#fffbe6 0%,#fff 100%)}
+  .section--industries .section-box{background:linear-gradient(180deg,#f7fbff 0%,#eaf6ff 100%)}
+  .section--services .section-box{background:linear-gradient(180deg,#eaf6ff 0%,#fff 100%);min-height:640px;padding:80px 36px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .section--services .heading{max-width:860px;margin:0 auto 18px;padding-top:6px;text-align:center}
+  .section--services .grid-3{width:100%;max-width:980px;margin-top:12px}
+  /* AI hero box (slightly stronger blue for prominence) */
+  .section--ai .section-box{background:linear-gradient(180deg,#eaf6ff 0%,#fff 100%)}
+
+  /* Hero */
+  /* Reduced top padding so hero sits closer to the header without losing breathing room */
+  /* tightened a bit so hero content appears closer to navbar */
+  .hero{padding-top:16px;padding-bottom:56px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.96),rgba(255,255,255,0.9))}
+  /* Subtle fade/slide-up animation for section headings and boxes */
+  .animate-fadeInUp {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1);
+  }
+  .in-view.animate-fadeInUp {
+    opacity: 1;
+    transform: none;
+  }
+  /* Add a little pop to the industry cards on hover */
+  .industry-card {
+    transition: box-shadow 0.35s, transform 0.35s;
+  }
+  .industry-card:hover, .industry-card.in-focus {
+    box-shadow: 0 12px 40px rgba(40,60,120,0.13);
+    transform: translateY(-6px) scale(1.03);
+    z-index: 2;
+  }
+    .hero .grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}
+    .eyebrow{font-size:12px;letter-spacing:1.6px;color:var(--primary);font-weight:700}
+    .title{font-family:"Lora",serif;font-size:36px;line-height:1.02;margin:12px 0 10px}
+    @media(min-width:900px){.title{font-size:48px}}
+  .gradient-text{background:linear-gradient(90deg,var(--accent-blue),var(--primary));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);max-width:620px}
+
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  /* decorative background: reduce blur and opacity so hero image reads clearly */
+  .hero-visual{position:relative;display:flex;justify-content:center;z-index:2}
+  /* decorative background: reduce blur and opacity so hero image reads clearly */
+  .hero-visual .bg-decor{position:absolute;right:-80px;top:-40px;opacity:.18;width:620px;height:620px;filter:blur(6px);pointer-events:none;z-index:1}
+  /* main hero image should be sharp and fully opaque and sit above the section background */
+  .hero-visual .image{position:relative;z-index:3;border-radius:16px;box-shadow:0 30px 60px rgba(40,40,70,.12);filter:none;opacity:1;display:block!important;width:100%;max-width:520px!important;visibility:visible!important}
+  
+
+    /* Partner marquee */
+  .marquee-wrap{overflow:hidden;padding:18px 0;background:#fff;margin-bottom:32px;}
+  .marquee-track{display:flex;gap:48px;align-items:center;animation:marquee 30s linear infinite}
+  .marquee-track img{height:36px;opacity:.9;filter:grayscale(.1)}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* Section headings */
+  .section{padding:36px 0;background:#fff;}
+    .section .heading{margin-bottom:28px;text-align:center}
+    .section .heading h2{font-size:28px;font-family:"Lora",serif;margin:10px 0}
+    .section .heading p{color:var(--muted);max-width:760px;margin:0 auto}
+
+
+  /* Features grid */
+  .grid-3{display:grid;grid-template-columns:repeat(1,1fr);gap:14px}
+  @media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+  /* Card styling and hover animation for all cards */
+  .card, .testimonial, .industry-card{
+    background:rgba(255,255,255,0.96);
+    border-radius:16px;
+    padding:22px;
+    border:1px solid rgba(20,20,20,.05);
+    transition:transform .35s,box-shadow .35s;
+    cursor: pointer;
+  }
+  .card:hover, .testimonial:hover, .industry-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 30px 50px rgba(25,25,70,.06);
+  }
+  .card .num{height:48px;width:48px;border-radius:12px;background:linear-gradient(180deg,rgba(46,125,255,.08),rgba(96,161,255,.06));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary)}
+
+  /* Company info */
+  .muted-bg{background:#f7f7fa;border-radius:14px;padding:18px}
+
+    /* Counters grid */
+    .counters{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    @media(min-width:900px){.counters{grid-template-columns:repeat(2,1fr)}}
+  .counter-card{background:rgba(255,255,255,0.96);border-radius:14px;padding:20px;text-align:center;border:1px solid rgba(20,20,20,.05)}
+    .counter-num{font-family:"Lora",serif;font-size:32px}
+
+    /* Contact form */
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(20,20,20,.06);background:transparent;font-size:15px}
+    button[type="submit"]{background:var(--primary);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700}
+
+    /* Footer */
+  footer{
+    background:#0b0b0d;
+    color:#fff;
+    padding:64px 0 20px 0;
+    margin-top:40px;
+    /* dotted texture */
+    background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(180deg,#0b0b0d 0%,#080708 100%);
+    background-size: 14px 14px, 100% 100%;
+  }
+  footer a{color:rgba(255,255,255,.9)}
+
+  /* Footer top layout */
+  .footer-top{max-width:var(--container);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 280px 280px;gap:36px;align-items:start}
+  @media(max-width:900px){.footer-top{grid-template-columns:1fr;gap:22px}}
+
+  .footer-brand h2{font-family:Lora,serif;font-size:36px;margin:0 0 18px;color:#fff}
+  .contact-row{display:flex;gap:18px;align-items:center;margin:18px 0 24px}
+  .contact-card{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+  .contact-card .icon{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;font-size:20px}
+  .contact-card .meta{font-size:14px}
+  .contact-card .meta .big{font-weight:700;color:#fff;font-size:18px}
+
+  .footer-cols{display:flex;flex-direction:column;gap:18px}
+  .footer-col h4{margin:0 0 12px;font-size:20px}
+  .footer-col a{display:block;color:rgba(255,255,255,0.75);padding:6px 0}
+
+  /* Rounded sub-footer */
+  .sub-footer{max-width:var(--container);margin:28px auto 0;padding:18px 24px;border-radius:16px;background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .sub-footer .brand{display:flex;align-items:center;gap:18px}
+  .sub-footer .links{display:flex;gap=26px;align-items:center}
+  .sub-footer .links a{color:rgba(255,255,255,0.75)}
+
+  .socials{display:flex;gap:12px;align-items:center}
+  .socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.04);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.9)}
+
+  .footer-copy{color:rgba(255,255,255,0.6);font-size:14px;padding-top:12px}
+
+    /* Animations */
+    .animate-fadeUp{opacity:0;transform:translateY(18px);transition:all .75s cubic-bezier(.16,1,.3,1)}
+    .in-view.animate-fadeUp{opacity:1;transform:none}
+    .animate-zoomIn{opacity:0;transform:scale(.96);transition:all .7s ease-out}
+    .in-view.animate-zoomIn{opacity:1;transform:none}
+
+    /* utility */
+    .flex{display:flex}
+    .gap-4{gap:16px}
+    .text-sm{font-size:14px}
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .mt-6{margin-top:24px}
+    .mb-2{margin-bottom:8px}
+  /* Mobile nav */
+  .menu-btn{display:none;border:0;background:transparent;color:var(--fg);font-size:18px;padding:8px}
+  .mobile-nav{position:fixed;inset:0;background:rgba(8,8,12,0.6);display:none;z-index:80}
+  .mobile-nav .panel{background:var(--bg);width:280px;height:100%;padding:28px;box-shadow:6px 0 28px rgba(20,20,30,.12)}
+  .mobile-nav .panel a{display:block;padding:12px 0;font-weight:600;border-bottom:1px solid rgba(20,20,20,.04)}
+  .mobile-nav.active{display:block}
+
+  /* Back to top */
+  /* Back to top: subtle neutral button with smooth appear/disappear animation */
+  .back-to-top{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    background:rgba(255,255,255,0.98);
+    color:var(--fg);
+    border-radius:12px;
+    padding:10px 12px;
+    box-shadow:0 8px 22px rgba(20,20,40,0.06);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:1px solid rgba(20,20,30,0.04);
+    z-index:90;
+    opacity:0;
+    transform:translateY(12px) scale(.98);
+    transition:opacity .32s ease, transform .36s cubic-bezier(.2,.9,.2,1), box-shadow .2s;
+    pointer-events:none;
+    font-weight:700;
+    width:44px;
+    height:44px;
+  }
+  .back-to-top.show{opacity:1;transform:none;pointer-events:auto}
+  .back-to-top:hover{box-shadow:0 14px 40px rgba(20,20,40,0.10);transform:translateY(-4px) scale(1.02)}
+  .back-to-top:focus{outline:2px solid rgba(96,161,255,0.28);outline-offset:3px}
+
+  /* Testimonials */
+  .testimonials{display:grid;gap:14px}
+  @media(min-width:900px){.testimonials{grid-template-columns:repeat(3,1fr)}}
+
+  /* Case studies */
+  /* Case study image fallback & sizing */
+  .case-grid img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#f6f7fa;display:block}
+
+  /* Contact form: assist checkboxes layout and styling */
+  .assist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-bottom:8px}
+  .assist-grid label{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:#fbfdff;border:1px solid #eef2fb;font-size:0.98rem;color:#222}
+  .assist-grid input[type="checkbox"]{width:18px;height:18px;accent-color:var(--primary);flex:0 0 18px}
+
+  .case-grid{display:grid;gap:12px}
+  @media(min-width:900px){.case-grid{grid-template-columns:repeat(3,1fr)}}
+
+  /* Case study image fallback & sizing */
+  .case-grid img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:#f6f7fa;display:block}
+
+  /* Contact form: assist checkboxes layout and styling */
+  .assist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-bottom:8px}
+  .assist-grid label{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:#fbfdff;border:1px solid #eef2fb;font-size:0.98rem;color:#222}
+  .assist-grid input[type="checkbox"]{width:18px;height:18px;accent-color:var(--primary);flex:0 0 18px}
+
+  /* Industries / cover area */
+  .industries{padding:28px 0}
+  .industry-grid{display:grid;gap:18px}
+  @media(min-width:720px){.industry-grid{grid-template-columns:repeat(3,1fr)}}
+  .industry-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(20,20,20,.04);background:linear-gradient(180deg,#f7fbff 0%,#eaf6ff 100%);padding:28px;min-height:140px;box-shadow:0 8px 24px rgba(20,20,30,.04);transition:box-shadow .35s,transform .35s;}
+  .industry-card .meta{z-index:10;position:relative}
+  .industry-card .cover{
+    position:absolute;inset:0;right:-40%;opacity:0;
+    transform:scale(1.08) translateX(12%);
+    transition:opacity .5s cubic-bezier(.2,.9,.2,1), right .5s cubic-bezier(.2,.9,.2,1), transform .5s cubic-bezier(.2,.9,.2,1);
+    pointer-events:none;background-size:cover;background-position:center;
+    border-radius:18px;
+    box-shadow:0 12px 40px rgba(40,60,120,0.13);
+  }
+  .industry-card:hover .cover,.industry-card.in-focus .cover{
+    opacity:1;right:0;transform:scale(1.02) translateX(0);
+    z-index:3;
+  }
+  .industry-card h4{margin:0 0 8px}
+  .industry-card p{color:var(--muted);margin:0}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="site-header" class="transparent" aria-label="Main header">
+    <div class="container wrap">
+      <div class="logo">
+        <img src="logo.jpg" alt="MacRAE'S Logo" style="height:28px">
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="nav-pill">
+          <a href="#" aria-current="page">Home</a>
+          <a href="#solutions">Services</a>
+          <a href="#case-study">AI SEO</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div style="display:flex;gap:14px;align-items:center">
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+        <a class="cta" href="#contact"><span>Get a Free Strategy Session</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <div class="panel">
+      <button class="menu-btn" id="menu-close" aria-label="Close menu">✕</button>
+      <nav style="margin-top:18px">
+        <a href="#">Home</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#case-study">AI SEO</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="margin-top:22px">
+        <a class="cta" href="#contact"><span>Get a Free Strategy Session</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main role="main">
+      <!-- Hero -->
+      <section class="hero section section--ai">
+        <div class="section-box animate-fadeInUp" style="padding:28px">
+          <div class="container grid" style="align-items:center">
+            <div>
+              <div class="eyebrow animate-fadeInUp">AI Visibility Engine™</div>
+              <h1 class="title animate-fadeInUp">Generate <span class="gradient-text">2-4x More Leads</span> With AI</h1>
+              <p class="lead animate-fadeInUp">We help B2B industrial companies dominate not just Google—but ChatGPT, Perplexity, LinkedIn, and every platform your buyers use.</p>
+
+              <div class="mt-6" style="display:flex;align-items:center;gap:18px">
+                <a class="cta" href="#contact">Get a Free Strategy Session</a>
+
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div style="display:flex;gap:4px;color:#a8d9ff">
+                    <!-- stars -->
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 15.27 16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 15.27 16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 15.27 16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 15.27 16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 15.27 16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z"/></svg>
+                  </div>
+
+                  <div style="line-height:1">
+                    <div style="font-weight:700;font-size:13px">REVIEWED</div>
+                    <div style="color:var(--muted);font-size:13px">50 REVIEW</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual animate-zoomIn" data-animate="zoomIn">
+              <img class="bg-decor" src="https://mortar-wp.egenstheme.com/wp-content/themes/mortar/assets/img/home1/banner-img-bg-vector.png" alt="" aria-hidden="true">
+              <img class="image debug-outline" src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/home1-banner-img.webp" alt="Hero visual" style="max-width:520px" onerror="this.onerror=null;this.src='https://via.placeholder.com/520x360?text=Hero+image+not+found'">
+            </div>
+          </div>
+        </div>
+      </section>
+        
+
+      <!-- Partners Marquee -->
+  <section class="marquee-wrap" aria-label="Partners">
+  <div style="overflow:hidden;background:linear-gradient(90deg,#2f8fff 0%,#eaf6ff 100%);height:88px;display:flex;align-items:center;width:100vw;max-width:100vw;margin-left:calc(-50vw + 50%);">
+          <div style="width:200%;display:block">
+            <div class="marquee-track" aria-hidden="true">
+              <!-- duplicate sequence for seamless loop -->
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-02-3.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-03-1.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-04.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-05-2.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-06.png" alt="">
+              <!-- repeated -->
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-02-3.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-03-1.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-04.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-05-2.png" alt="">
+              <img src="https://mortar-wp.egenstheme.com/wp-content/uploads/2025/04/partner-06.png" alt="">
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Challenge We Tackle Section -->
+      <section class="challenge-section" style="background:#fff;margin:0 0 64px 0;">
+        <div class="container">
+          <div class="challenge-box" style="background:#18171c url('https://mortar-wp.egenstheme.com/wp-content/themes/mortar/assets/img/home1/banner-img-bg-vector.png') center/cover repeat;border-radius:28px;padding:56px 32px 48px 32px;box-shadow:0 12px 40px rgba(40,60,120,0.10);text-align:center;position:relative;">
+            <div style="margin-bottom:18px;">
+              <span style="display:inline-block;padding:6px 18px;border-radius:999px;background:rgba(120,110,255,0.08);color:#b6aaff;font-weight:700;font-size:16px;border:1px solid #3a2e5c;">Our Challenge Part</span>
+            </div>
+            <h2 style="font-family:'Lora',serif;font-size:2.6rem;color:#0e0d0d;margin:0 0 18px 0;">Challenge We Tackle</h2>
+            <p style="color:#141415;font-size:1.15rem;max-width:600px;margin:0 auto 0;">We thrive on solving complex problems and turning challenges into opportunities for growth and innovation.</p>
+            <div style="position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);">
+              <span style="display:inline-block;background:#18171c;border-radius:16px;padding:12px 18px;box-shadow:0 4px 18px rgba(40,60,120,0.10);border:2px solid #6c5ce7;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="4" height="8" rx="2" fill="#6c5ce7"/><rect x="10" y="6" width="4" height="12" rx="2" fill="#b6aaff"/><rect x="16" y="13" width="4" height="5" rx="2" fill="#6c5ce7"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="challenge-features" style="display:flex;gap:32px;justify-content:center;margin-top:72px;flex-wrap:wrap;background:#fff;padding:32px 0 0 0;">
+            <div class="feature-card" style="background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(20,20,30,0.06);padding:32px 24px;flex:1 1 220px;max-width:320px;text-align:left;min-width:220px;border:1px solid #f0f0f6;">
+              <div style="margin-bottom:18px;"><span style="font-size:2rem;">👍</span></div>
+              <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Quality Assurance</h3>
+              <p style="color:#555;">We understand that delivering high-quality software is crucial to your business success.</p>
+            </div>
+            <div class="feature-card" style="background:#f7f5ff;border-radius:18px;box-shadow:0 8px 32px rgba(120,110,255,0.06);padding:32px 24px;flex:1 1 220px;max-width:320px;text-align:left;min-width:220px;border:1px solid #ece8fa;">
+              <div style="margin-bottom:18px;"><span style="font-size:2rem;">💯</span></div>
+              <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Value Assurance</h3>
+              <p style="color:#555;">Our value proposition is rooted in a commitment to excellence, a passion for innovation.</p>
+            </div>
+            <div class="feature-card" style="background:#f7f7fa;border-radius:18px;box-shadow:0 8px 32px rgba(20,20,30,0.06);padding:32px 24px;flex:1 1 220px;max-width:320px;text-align:left;min-width:220px;border:1px solid #ece8fa;">
+              <div style="margin-bottom:18px;"><span style="font-size:2rem;">🛡️</span></div>
+              <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Security & Compliance</h3>
+              <p style="color:#555;">We understand that in today’s digital landscape, security and compliance are paramount.</p>
+            </div>
+            <div class="feature-card" style="background:#f7f7fa;border-radius:18px;box-shadow:0 8px 32px rgba(20,20,30,0.06);padding:32px 24px;flex:1 1 220px;max-width:320px;text-align:left;min-width:220px;border:1px solid #ece8fa;">
+              <div style="margin-bottom:18px;"><span style="font-size:2rem;">🧴</span></div>
+              <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Scalability & Growth</h3>
+              <p style="color:#555;">We understand that your business needs to evolve to stay competitive.</p>
+            </div>
+          </div>
+          <div class="challenge-cta-row" style="display:flex;justify-content:center;align-items:center;margin:48px 0 0 0;gap:18px;">
+            <div style="background:#fff;border-radius:999px;padding:12px 24px;box-shadow:0 4px 18px rgba(20,20,30,0.06);font-size:1.08rem;color:#222;border:1px solid #ece8fa;">
+              Don't Hesitate to <span style="color:#6c5ce7;font-weight:500;">Collaborate with Us.</span>
+            </div>
+            <a href="#contact" style="background:#222;color:#fff;border-radius:999px;padding:12px 28px;font-weight:700;box-shadow:0 4px 18px rgba(20,20,30,0.10);font-size:1.08rem;border:1.5px solid #222;display:inline-block;text-decoration:none;">Contact Us <span style="font-size:1.1em;vertical-align:middle;">↗</span></a>
+          </div>
+        </div>
+      </section>
+        <!-- Solution Process Section -->
+        <section class="solution-process-section" style="background:#fff; margin:0 0 64px 0;">
+          <div class="container" style="max-width:1200px;">
+            <div class="section-box" style="border-radius:24px; background:linear-gradient(180deg,#3d8fe0 0%,#deee95 100%); box-shadow:0 20px 40px rgba(20,20,30,.04); padding:48px 48px;">
+              <div style="margin-bottom: 18px; text-align: left;">
+                <span style="display:inline-block; padding:6px 18px; border-radius:999px; background:#fff; color:#6c5ce7; font-weight:700; font-size:16px; border:2px solid #6c5ce7;">Solution Process</span>
+              </div>
+              <h2 style="font-family:'Lora',serif; font-size:2.6rem; color:#18171c; margin:0 0 18px 0;">Solution in Three Step.</h2>
+              <p style="color:#555; font-size:1.15rem; max-width:600px; margin:0 0 32px 0;">We simplify complex challenges with a streamlined, three-step process.</p>
+              <div style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;align-items:stretch;margin-top:24px;">
+                <div style="flex:1 1 220px;max-width:320px;background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(20,20,30,0.06);padding:32px 24px;text-align:left;min-width:220px;border:1px solid #f0f0f6;position:relative;">
+                  <div style="font-weight:700;color:#6c5ce7;margin-bottom:8px;">Step–01:</div>
+                  <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Design & Development</h3>
+                  <p style="color:#555;">Develop initial wireframes and user flow diagrams.</p>
+                  <ul style="margin:18px 0 0 0;padding:0;list-style:none;color:#888;font-size:1rem;">
+                    <li style="margin-bottom:8px;">• Wireframing</li>
+                    <li style="margin-bottom:8px;">• Advanced Design</li>
+                    <li>• Feedback Loop</li>
+                  </ul>
+                </div>
+                <div style="flex:1 1 220px;max-width:320px;background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(20,20,30,0.06);padding:32px 24px;text-align:left;min-width:220px;border:1px solid #f0f0f6;position:relative;">
+                  <div style="font-weight:700;color:#6c5ce7;margin-bottom:8px;">Step–02:</div>
+                  <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Discovery & Consultation</h3>
+                  <p style="color:#555;">Understand the client's vision, goals, & challenges.</p>
+                  <ul style="margin:18px 0 0 0;padding:0;list-style:none;color:#888;font-size:1rem;">
+                    <li style="margin-bottom:8px;">• Initial Meeting</li>
+                    <li style="margin-bottom:8px;">• Requirements Gathering</li>
+                    <li>• Market Research</li>
+                  </ul>
+                </div>
+                <div style="flex:1 1 220px;max-width:320px;background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(20,20,30,0.06);padding:32px 24px;text-align:left;min-width:220px;border:1px solid #f0f0f6;position:relative;">
+                  <div style="font-weight:700;color:#6c5ce7;margin-bottom:8px;">Step–03:</div>
+                  <h3 style="font-family:'Lora',serif;font-size:1.25rem;margin:0 0 10px 0;">Implementation</h3>
+                  <p style="color:#555;">Execute the plan with agile development and regular feedback.</p>
+                  <ul style="margin:18px 0 0 0;padding:0;list-style:none;color:#888;font-size:1rem;">
+                    <li style="margin-bottom:8px;">• Agile Sprints</li>
+                    <li style="margin-bottom:8px;">• QA Testing</li>
+                    <li>• Client Review</li>
+                  </ul>
+                </div>
+              </div>
+              <!-- <img src="https://via.placeholder.com/120x120?text=Doc" alt="Decorative" style="position:absolute;top:32px;right:32px;width:120px;opacity:.85;"> -->
+            </div>
+          </div>
+        </section>
+        <!-- Industries Section -->
+        <section class="section section--industries" style="background:#fff; padding:64px 0 0 0;">
+          <div class="container" style="max-width:1200px;padding:32px 0;">
+            <div class="heading" style="text-align:center;">
+              <span style="display:inline-block;padding:6px 18px;border-radius:999px;background:#fff;color:#6c5ce7;font-weight:700;font-size:16px;border:2px solid #6c5ce7;margin-bottom:18px;">Our Industries Cover Area</span>
+              <h2 style="font-family:'Lora',serif;font-size:2.6rem;color:#18171c;margin:0 0 18px 0;">Tech Sectors to Drive<br>Significant Impact.</h2>
+            </div>
+            <div class="industries-tags" style="display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:32px 0 0 0;">
+              <div class="industry-tag" tabindex="0">
+                Education & EdTech<sup style="font-size:1em;vertical-align:top;">(5)</sup>
+                <div class="industry-hover-images">
+                  <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=80&q=80" class="industry-img img1" alt="Education 1">
+                  <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=80&q=80" class="industry-img img2" alt="Education 2">
+                </div>
+              </div>
+              <div class="industry-tag" tabindex="0">
+                Fashion and Apparel<sup>(3)</sup>
+                <div class="industry-hover-images">
+                  <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=80&q=80" class="industry-img img1" alt="Fashion 1">
+                  <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=80&q=80" class="industry-img img2" alt="Fashion 2">
+                </div>
+              </div>
+              <div class="industry-tag" tabindex="0">
+                Finance & Fintech<sup>(4)</sup>
+                <div class="industry-hover-images">
+                  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=80&q=80" class="industry-img img1" alt="Finance 1">
+                  <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=80&q=80" class="industry-img img2" alt="Finance 2">
+                </div>
+              </div>
+              <div class="industry-tag" tabindex="0">
+                Government & Public Sector<sup>(3)</sup>
+                <div class="industry-hover-images">
+                  <img src="https://images.unsplash.com/photo-1465101178521-c1a4c8a0a8b7?auto=format&fit=crop&w=80&q=80" class="industry-img img1" alt="Govt 1">
+                  <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=80&q=80" class="industry-img img2" alt="Govt 2">
+                </div>
+              </div>
+              <div class="industry-tag" tabindex="0">
+                Healthcare & Life<sup>(4)</sup>
+                <div class="industry-hover-images">
+                  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=80&q=80" class="industry-img img1" alt="Health 1">
+                  <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=80&q=80" class="industry-img img2" alt="Health 2">
+                </div>
+              </div>
+              <div class="industry-tag" tabindex="0">
+                Retail & E-commerce<sup>(3)</sup>
+                <div class="industry-hover-images">
+                  <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=80&q=80" class="industry-img img1" alt="Retail 1">
+                  <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=80&q=80" class="industry-img img2" alt="Retail 2">
+                </div>
+              </div>
+            </div>
+            <style>
+              .industry-tag {
+                position:relative;
+                display:inline-block;
+                padding:16px 32px;
+                border-radius:32px;
+                background:#fff;
+                color:#18171c;
+                font-size:1.25rem;
+                font-family:'Lora',serif;
+                font-weight:500;
+                margin:8px 0;
+                box-shadow:0 2px 12px rgba(40,60,120,0.06);
+                border:1.5px solid #e0e0f6;
+                cursor:pointer;
+                transition:box-shadow .22s,transform .22s;
+                z-index:1;
+              }
+              .industry-tag:focus, .industry-tag:hover {
+                box-shadow:0 12px 40px rgba(40,60,120,0.13);
+                z-index:2;
+              }
+              .industry-hover-images {
+                position:absolute;
+                left:50%;
+                top:-90px;
+                transform:translateX(-50%);
+                display:flex;
+                gap:12px;
+                pointer-events:none;
+                z-index:10;
+              }
+              .industry-img {
+                width:100px;height:100px;border-radius:18px;box-shadow:0 12px 32px rgba(40,60,120,0.16);opacity:0;transform:scale(.8);transition:opacity .32s,transform .32s,margin .32s;
+                position:relative;
+                margin:0 8px;
+                background:#fff;
+                object-fit:cover;
+                filter:drop-shadow(0 2px 8px rgba(40,60,120,0.10));
+              }
+              .industry-tag:hover .img1, .industry-tag:focus .img1 {
+                opacity:1;transform:scale(1.13) translateY(-10px) rotate(-8deg);margin-right:-10px;z-index:11;
+              }
+              .industry-tag:hover .img2, .industry-tag:focus .img2 {
+                opacity:1;transform:scale(1.13) translateY(-10px) rotate(8deg);margin-left:-10px;z-index:11;
+              }
+            </style>
+          </div>
+        </section>
+        <!-- Industries Section -->
+
+        <!-- Industries / Cover area -->
+        <section class="industries section section--industries" aria-label="Industries we serve">
+          <div class="container" style="background:#f7f3fa;border-radius:24px;box-shadow:0 8px 32px rgba(40,60,120,0.08);padding:32px 0;">
+            <div class="section-box animate-fadeInUp" style="background:#f3eafc;">
+            <div class="heading animate-fadeInUp">
+              <div class="eyebrow center">Industries</div>
+              <h2 class="center">Industries We Serve</h2>
+              <p class="center">Expertise across verticals — hover any card to preview the work.</p>
+            </div>
+
+            <div class="industry-grid">
+              <div class="industry-card" tabindex="0">
+                <div class="meta">
+                  <h4>Fintech</h4>
+                  <p>Secure payments, real-time analytics and mobile-first experiences.</p>
+                </div>
+                <div class="cover" style="background-image:url('https://via.placeholder.com/800x560?text=Fintech');"></div>
+              </div>
+
+              <div class="industry-card" tabindex="0">
+                <div class="meta">
+                  <h4>Healthcare</h4>
+                  <p>HIPAA-conscious platforms with patient-centric design.</p>
+                </div>
+                <div class="cover" style="background-image:url('https://via.placeholder.com/800x560?text=Healthcare');"></div>
+              </div>
+
+              <div class="industry-card" tabindex="0">
+                <div class="meta">
+                  <h4>Retail & eCommerce</h4>
+                  <p>Conversion-focused storefronts and headless commerce solutions.</p>
+                </div>
+                <div class="cover" style="background-image:url('https://via.placeholder.com/800x560?text=eCommerce');"></div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Solutions / Features -->
+        <section id="solutions" class="section section--services">
+          <div class="services-bg" style="width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:64px 0;">
+            <div class="container" style="border-radius:24px;box-shadow:0 8px 32px rgba(40,60,120,0.08);">
+          <style>
+            .services-bg {
+              background: #18171c url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="2" height="2" fill="%233c3a41"/></svg>');
+              background-size: 40px 40px;
+              min-height: 100vh;
+            }
+          </style>
+          <div class="section-box animate-fadeInUp" style="background:transparent;">
+            <div class="heading animate-fadeInUp">
+              <div class="eyebrow center" style="color:#fff;">Services </div>
+              <h2 class="center" style="color:#fff;">AI-Powered Solutions</h2>
+              <p class="center" style="color:#fff;">Comprehensive digital solutions powered by artificial intelligence.</p>
+            </div>
+
+            <div class="grid-3" aria-hidden="false">
+              <div class="card animate-fadeUp" data-animate="fadeUp">
+                <div class="num">1</div>
+                <h3 class="mt-6">AI SEO</h3>
+                <p class="muted mt-2">AI-powered search engine optimization for maximum visibility.</p>
+                <div class="mt-6" style="color:var(--primary);font-weight:700">Learn More →</div>
+              </div>
+
+              <div class="card animate-fadeUp" data-animate="fadeUp">
+                <div class="num">2</div>
+                <h3 class="mt-6">Website Design</h3>
+                <p class="muted mt-2">Custom website design optimized for conversions and user experience.</p>
+                <div class="mt-6" style="color:var(--primary);font-weight:700">Learn More →</div>
+              </div>
+
+              <div class="card animate-fadeUp" data-animate="fadeUp">
+                <div class="num">3</div>
+                <h3 class="mt-6">AI Visibility Engine™</h3>
+                <p class="muted mt-2">Proprietary AI technology for enhanced digital presence.</p>
+                <div class="mt-6" style="color:var(--primary);font-weight:700">Learn More →</div>
+              </div>
+
+              <div class="card animate-fadeUp" data-animate="fadeUp">
+                <div class="num">4</div>
+                <h3 class="mt-6">Mobile Apps</h3>
+                <p class="muted mt-2">Cross-platform apps with native performance.</p>
+                <div class="mt-6" style="color:var(--primary);font-weight:700">Learn More →</div>
+              </div>
+
+              <div class="card animate-fadeUp" data-animate="fadeUp">
+                <div class="num">5</div>
+                <h3 class="mt-6">Cloud Solutions</h3>
+                <p class="muted mt-2">Secure, reliable infrastructure and DevOps.</p>
+                <div class="mt-6" style="color:var(--primary);font-weight:700">Learn More →</div>
+              </div>
+
+              <div class="card animate-fadeUp" data-animate="fadeUp">
+                <div class="num">6</div>
+                <h3 class="mt-6">Growth & SEO</h3>
+                <p class="muted mt-2">Data-driven growth and search optimization.</p>
+                <div class="mt-6" style="color:var(--primary);font-weight:700">Learn More →</div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+  
+        <!-- Testimonials -->
+        <section class="section section--testimonials">
+          <div class="container" style="background:#eafaf3;border-radius:24px;box-shadow:0 8px 32px rgba(40,60,120,0.08);padding:32px 0;">
+            <div class="section-box animate-fadeInUp" style="background:#e6fdf6;">
+            <div class="heading animate-fadeInUp">
+              <div class="eyebrow center">Testimonials</div>
+              <h2 class="center">What Clients Say</h2>
+              <p class="center">Real feedback from partners we’ve worked with.</p>
+            </div> 
+
+            <div class="testimonials">
+              <div class="testimonial">
+                <p>"The MacRAE'S team took our idea from concept to launch in record time. Highly recommended."</p>
+                <div class="mt-6" style="font-weight:700">— Claire H., CEO</div>
+              </div>
+
+              <div class="testimonial">
+                <p>"They modernized our platform and reduced infrastructure costs by 40%."</p>
+                <div class="mt-6" style="font-weight:700">— Jamal R., CTO</div>
+              </div>
+
+              <div class="testimonial">
+                <p>"Excellent communication, clear timelines, and a great end result."</p>
+                <div class="mt-6" style="font-weight:700">— Priya D., Product</div>
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+
+      <!-- Case Studies -->
+      <section id="case-study" class="section section--case-study">
+        <div class="container">
+          <div class="section-box animate-fadeInUp">
+            <div class="heading animate-fadeInUp">
+              <div class="eyebrow center">Case Studies</div>
+              <h2 class="center">Selected Work</h2>
+              <p class="center">A few highlights of projects where we delivered measurable results.</p>
+            </div>
+
+            <div class="case-grid">
+              <article class="card">
+                <img src="https://via.placeholder.com/720x420?text=Project+One" alt="Project One" style="border-radius:10px" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 720 420\'><rect width=\'100%\' height=\'100%\' fill=\'%23f6f7fa\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=24 fill=\'%239aa0a6\'>Project One</text></svg>'">
+                <h4 class="mt-6">E-commerce Platform</h4>
+                <p class="muted">Migrated legacy store to modern stack; increased conversions by 32%.</p>
+              </article>
+
+              <article class="card">
+                <img src="https://via.placeholder.com/720x420?text=Project+Two" alt="Project Two" style="border-radius:10px" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 720 420\'><rect width=\'100%\' height=\'100%\' fill=\'%23f6f7fa\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=24 fill=\'%239aa0a6\'>Project Two</text></svg>'">
+                <h4 class="mt-6">Mobile App Redesign</h4>
+                <p class="muted">Improved onboarding flow and retention for a fintech app.</p>
+              </article>
+
+              <article class="card">
+                <img src="https://via.placeholder.com/720x420?text=Project+Three" alt="Project Three" style="border-radius:10px" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 720 420\'><rect width=\'100%\' height=\'100%\' fill=\'%23f6f7fa\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=24 fill=\'%239aa0a6\'>Project Three</text></svg>'">
+                <h4 class="mt-6">SaaS Growth</h4>
+                <p class="muted">Scaled the product to support 10x active users without downtime.</p>
+              </article>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Company Info + Counters -->
+        <section class="section muted-bg">
+          <div class="container" style="display:grid;grid-template-columns:1fr;gap:22px">
+            <div>
+              <h3 style="font-family:Lora,serif;font-size:26px;margin:0 0 10px">We help brands grow with technology.</h3>
+              <p class="muted">From strategy to execution, we partner for long-term success.</p>
+
+              <ul style="display:grid;grid-template-columns:repeat(1,1fr);gap:8px;margin-top:16px;color:var(--muted)">
+                <li>• Custom development</li>
+                <li>• Design sprints</li>
+                <li>• Brand strategy</li>
+                <li>• Cloud & DevOps</li>
+              </ul>
+            </div>
+
+            <div class="counters" style="margin-top:18px">
+              <div class="counter-card" data-target="70" data-suffix="+">
+                <div class="counter-num" data-count>0</div>
+                <div class="muted">Digital Experts</div>
+              </div>
+
+              <div class="counter-card" data-target="20" data-suffix="+">
+                <div class="counter-num" data-count>0</div>
+                <div class="muted">Years Experience</div>
+              </div>
+
+              <div class="counter-card" data-target="100" data-suffix="+">
+                <div class="counter-num" data-count>0</div>
+                <div class="muted">Reviews & Testimonials</div>
+              </div>
+
+              <div class="counter-card" data-target="24" data-suffix="/7">
+                <div class="counter-num" data-count>0</div>
+                <div class="muted">Active Support</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section" style="background: #f6f7ff url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'40\' height=\'40\'><rect width=\'40\' height=\'40\' fill=\'none\'/><rect x=\'0\' y=\'0\' width=\'40\' height=\'40\' fill=\'none\' stroke=\'#e0e0f6\' stroke-width=\'0.5\'/></svg>');">
+  <div class="container" style="max-width: 1200px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start;">
+    <div style="padding: 32px 0 0 0;">
+              <span style="display:inline-block;padding:6px 18px;border-radius:999px;background:#fff;color:#6c5ce7;font-weight:700;font-size:16px;border:2px solid #6c5ce7;margin-bottom:18px;">Free Consultation</span>
+              <h2 style="font-family:'Lora',serif;font-size:2.2rem;color:#18171c;margin:18px 0 32px 0;">We’d Love to Hear You!</h2>
+              <div style="margin-bottom:32px;">
+                <div style="font-weight:600;margin-bottom:12px;">Chat with US</div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <span style="background:#fffbe6;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;"><img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Mail" style="width:28px;height:28px;"></span>
+                  <div>
+                    <div style="font-size:13px;color:#888;">Send Us Mail</div>
+                    <div style="font-weight:700;color:#222;">info@example.com</div>
+                  </div>
+                </div>
+                <div style="font-weight:600;margin-bottom:12px;margin-top:18px;">Call Us</div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <span style="background:#eaf6ff;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;"><img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Phone" style="width:28px;height:28px;"></span>
+                  <div>
+                    <div style="font-size:13px;color:#888;">Call 24/7 Hours</div>
+                    <div style="font-weight:700;color:#222;">+990-737 621 432</div>
+                  </div>
+                </div>
+                <div style="font-weight:600;margin-bottom:12px;margin-top:18px;">Visit Office</div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                  <span style="background:#eaf6ff;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;"><img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Location" style="width:28px;height:28px;"></span>
+                  <div>
+                    <div style="font-size:13px;color:#888;">1234 Innovation Drive, Suite</div>
+                    <div style="font-weight:700;color:#222;">500 San Francisco, CA 94107<br>United States</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:0;">
+              <form style="background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(40,60,120,0.10);padding:36px 32px;display:grid;gap:18px;" onsubmit="event.preventDefault(); alert('Form submitted (demo).');" aria-label="Contact form">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                  <div style="display:grid;gap:8px;">
+                    <label for="fullname" style="font-weight:600;">Full name</label>
+                    <input id="fullname" name="fullname" required style="padding:10px 12px;border-radius:8px;border:1.5px solid #e0e0f6;font-size:1rem;">
+                  </div>
+                  <div style="display:grid;gap:8px;">
+                    <label for="company" style="font-weight:600;">Company</label>
+                    <input id="company" name="company" style="padding:10px 12px;border-radius:8px;border:1.5px solid #e0e0f6;font-size:1rem;">
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+                  <div style="display:grid;gap:8px;">
+                    <label for="email" style="font-weight:600;">Company Email</label>
+                    <input id="email" name="email" type="email" required style="padding:10px 12px;border-radius:8px;border:1.5px solid #e0e0f6;font-size:1rem;">
+                  </div>
+                  <div style="display:grid;gap:8px;">
+                    <label for="phone" style="font-weight:600;">Phone</label>
+                    <input id="phone" name="phone" style="padding:10px 12px;border-radius:8px;border:1.5px solid #e0e0f6;font-size:1rem;">
+                  </div>
+                </div>
+                <div style="margin-bottom:8px;font-size:14px;color:#d33;">Please fill out this field.</div>
+                <div style="font-weight:600;margin-bottom:8px;">How can We Assist You?</div>
+                   <div class="assist-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-bottom:8px;">
+                  <label><input type="checkbox" name="assist" value="IT Consulting"> <span>IT Consulting</span></label>
+                  <label><input type="checkbox" name="assist" value="UI/UX Design"> <span>UI/UX Design</span></label>
+                  <label><input type="checkbox" name="assist" value="Cloud Solution"> <span>Cloud Solution</span></label>
+                  <label><input type="checkbox" name="assist" value="AI & Machine Learning"> <span>AI & Machine Learning</span></label>
+                  <label><input type="checkbox" name="assist" value="Technical Support"> <span>Technical Support</span></label>
+                  <label><input type="checkbox" name="assist" value="DevOps Services"> <span>DevOps Services</span></label>
+                </div>
+                <div style="display:grid;gap:8px;">
+                  <label for="message" style="font-weight:600;">Message</label>
+                  <textarea id="message" name="message" rows="5" style="padding:10px 12px;border-radius:8px;border:1.5px solid #e0e0f6;font-size:1rem;"></textarea>
+                </div>
+                <button type="submit" style="background:#18171c;color:#fff;border-radius:10px;padding:12px 32px;font-weight:700;font-size:1.08rem;margin-top:12px;box-shadow:0 4px 18px rgba(20,20,30,0.10);border:1.5px solid #18171c;">Submit ↗</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-top">
+          <div class="footer-brand">
+            <h2>We are Global Digital Brand<br>Tech Agency.</h2>
+
+            <div class="contact-row">
+              <div class="contact-card">
+                <div class="icon">📞</div>
+                <div class="meta"><div style="font-size:12px;color:rgba(255,255,255,0.7)">Call 24/7 Hours</div><div class="big">+1 555 0100</div></div>
+              </div>
+
+              <div class="contact-card">
+                <div class="icon">✉️</div>
+                <div class="meta"><div style="font-size:12px;color:rgba(255,255,255,0.7)">Send Us Mail</div><div class="big">info@example.com</div></div>
+              </div>
+            </div>
+
+            <a class="cta" href="#contact" style="display:inline-block;margin-top:10px">View Site Map ↗</a>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h4>Company</h4>
+              <a href="#">About us</a>
+              <a href="#">Our Team</a>
+              <a href="#">Our Portfolio</a>
+              <a href="#">Careers</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h4>Industries</h4>
+              <a href="#">Finance & Fintech</a>
+              <a href="#">Healthcare & Life</a>
+              <a href="#">Retail & Ecommerce</a>
+              <a href="#">Government & Public</a>
+              <a href="#">Travel & Hospitality</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-footer">
+          <div class="brand">
+            <img src="logo.jpg" alt="MacRAE'S" style="height:34px">
+            <div style="color:rgba(255,255,255,0.85)">MacRAE'S <div style="font-size:12px;color:rgba(255,255,255,0.6)">Global Business</div></div>
+          </div>
+
+          <div class="links">
+            <div class="links-inner">
+              <a href="#">Product Development</a>
+              <a href="#">Design Department</a>
+              <a href="#">Cloud Solution</a>
+              <a href="#">Data Analytics</a>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="socials">
+              <a href="#" aria-label="Facebook">f</a>
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="YouTube">▶</a>
+              <a href="#" aria-label="Instagram">◒</a>
+            </div>
+          </div>
+        </div>
+
+          <div class="container" style="max-width:var(--container);margin:12px auto 30px;padding:0 20px">
+          <div class="footer-copy">Copyright 2025 MacRAE'S | All Right Reserved.</div>
+        </div>
+      </footer>
+
+      <!-- Newsletter modal / simple signup in footer area (non-modal for single file) -->
+      <div style="position:fixed;left:18px;bottom:18px;z-index:90">
+        <form onsubmit="event.preventDefault(); alert('Thanks for subscribing! (demo)');" style="display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.98);padding:8px;border-radius:999px;box-shadow:0 8px 26px rgba(20,20,40,.08);">
+          <input required placeholder="Subscribe for updates" style="padding:8px 12px;border-radius:999px;border:1px solid rgba(20,20,20,.06)" />
+          <button class="cta" type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Back to top -->
+      <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Scripts: header behavior, intersection animations, counters -->
+      <script>
+        // Set copyright year (guarded to avoid breaking scripts if element is missing)
+        (function(){
+          const yearEl = document.getElementById('year');
+          if(yearEl) yearEl.textContent = new Date().getFullYear();
+        })();
+
+        // Header: toggle solid/transparent
+        (function(){
+          const header = document.getElementById('site-header');
+          function onScroll(){ header.classList.toggle('solid', window.scrollY > 10); header.classList.toggle('transparent', window.scrollY <= 10); }
+          onScroll();
+          window.addEventListener('scroll', onScroll, {passive:true});
+        })();
+
+        // IntersectionObserver for animate classes (fadeInUp)
+        (function(){
+          const io = new IntersectionObserver((entries)=>{
+            entries.forEach(e=>{
+              if(e.isIntersecting){
+                e.target.classList.add('in-view');
+                io.unobserve(e.target);
+              }
+            });
+          }, {threshold:0.13});
+          document.querySelectorAll('.animate-fadeInUp').forEach(el=>io.observe(el));
+        })();
+
+        // IntersectionObserver for animate classes
+    (function(){
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('in-view');
+            // If the element is a counter container, trigger counters
+            if(e.target.matches('.counter-card')) {
+              startCounter(e.target);
+            }
+            // If children contain data-count, start them
+            const counts = e.target.querySelectorAll('[data-count]');
+            counts.forEach(c=>{
+              if(!c.dataset.started){
+                startNumeric(c, c.closest('.counter-card')?.dataset.target || c.closest('[data-target]')?.dataset.target || c.dataset.target || 0, c.closest('.counter-card')?.dataset.suffix || c.dataset.suffix || '');
+                c.dataset.started = "1";
+              }
+            });
+          }
+        });
+      }, {threshold:0.15});
+
+      document.querySelectorAll('[data-animate]').forEach(el=>io.observe(el));
+      document.querySelectorAll('.card').forEach(el=>io.observe(el));
+      document.querySelectorAll('.counter-card').forEach(el=>io.observe(el));
+    })();
+
+    // Start numeric counter for a node (target could be big)
+    function startNumeric(node, target, suffix){
+      target = Number(target) || 0;
+      const duration = 1200;
+      const start = performance.now();
+      (function frame(now){
+        const p = Math.min(1,(now-start)/duration);
+        const val = Math.round(target * p);
+        node.textContent = val.toLocaleString();
+        if(p < 1) requestAnimationFrame(frame);
+        else node.textContent = target.toLocaleString() + (suffix || '');
+      })(performance.now());
+    }
+
+    // Start counters inside card
+    function startCounter(card){
+      const target = Number(card.dataset.target || 0);
+      const suffix = card.dataset.suffix || '';
+      const display = card.querySelector('[data-count]');
+      if(display && !display.dataset.started){
+        startNumeric(display, target, suffix);
+        display.dataset.started = "1";
+      }
+    }
+
+    // Minor accessibility: keyboard focus for nav links
+    (function(){
+      const links = document.querySelectorAll('a[href^="#"]');
+      links.forEach(a=>{
+        a.addEventListener('click', (e)=>{
+          if(a.getAttribute('href') === '#') { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); }
+        });
+      });
+    })();
+
+    // Mobile nav toggle
+    (function(){
+      const btn = document.getElementById('menu-btn');
+      const close = document.getElementById('menu-close');
+      const nav = document.getElementById('mobile-nav');
+      function open(){ nav.classList.add('active'); nav.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+      function closeNav(){ nav.classList.remove('active'); nav.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+      btn && btn.addEventListener('click', open);
+      close && close.addEventListener('click', closeNav);
+      nav && nav.addEventListener('click', (e)=>{ if(e.target === nav) closeNav(); });
+      // close on escape
+      document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeNav(); });
+    })();
+
+    // Back to top behavior
+    (function(){
+      const btn = document.getElementById('back-to-top');
+      function check(){ btn.classList.toggle('show', window.scrollY > 300); }
+      window.addEventListener('scroll', check, {passive:true});
+      check();
+      btn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+    })();
+
+    // Industries: support touch/tap to toggle cover (so mobile users can reveal)
+    (function(){
+      const cards = document.querySelectorAll('.industry-card');
+      cards.forEach(card=>{
+        card.addEventListener('click', (e)=>{
+          // toggle focused state on touch/click
+          if(window.matchMedia('(hover: none)').matches){
+            card.classList.toggle('in-focus');
+          }
+        });
+        // keyboard accessibility: show on focus, hide on blur
+        card.addEventListener('focus', ()=>card.classList.add('in-focus'));
+        card.addEventListener('blur', ()=>card.classList.remove('in-focus'));
+      });
+      // close any opened cover when tapping outside on mobile
+      document.addEventListener('click', (e)=>{
+        if(window.matchMedia('(hover: none)').matches){
+          cards.forEach(c=>{ if(!c.contains(e.target)) c.classList.remove('in-focus'); });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
