@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grand Line Companion — A Premium Adventure Companion for Chrome</title>
+<meta name="description" content="A dark-mode-first Chrome extension: a straw-hat tab transition, motivational quote cards, a chibi companion, and daily pirate wisdom." />
+<link rel="icon" href="assets/hat.svg" />
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><img src="assets/hat.svg" alt="" /> Grand Line Companion</div>
+  <div class="nav-links">
+    <a href="#demo">Live demo</a>
+    <a href="#features">Features</a>
+    <a href="#crew">Crew</a>
+    <a href="#map">Roadmap</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="#" target="_blank" rel="noopener">Add to Chrome</a>
+</nav>
+
+<header class="hero">
+  <img class="hero-ship" src="assets/ship.svg" alt="An original two-masted ship illustration" />
+  <h1>Sail a little farther, every time you open a tab.</h1>
+  <p>A premium, dark-mode-first browser companion — a straw-hat transition, timed quote cards, a chibi crewmate, and one piece of wisdom a day. Built for 60fps and near-zero idle cost.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Add to Chrome — it's free</a>
+    <a class="btn btn-ghost" href="#demo">Watch it work ↓</a>
+  </div>
+  <div class="hero-waves"></div>
+  <div class="scroll-cue">Scroll to explore</div>
+</header>
+
+<section id="demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Try before you install</div>
+      <h2 class="section-title">See every animation, right here.</h2>
+      <p class="section-sub">This is the exact motion design shipped in the extension — not a mockup. It plays automatically once, then it's yours to trigger.</p>
+    </div>
+
+    <div class="demo-stage reveal" id="demoStage">
+      <div class="demo-hint">Live preview</div>
+
+      <div class="demo-hat-overlay" id="demoHat">
+        <img src="assets/hat.svg" alt="" />
+      </div>
+
+      <div class="demo-quote-card" id="demoQuote">
+        <span class="text">&ldquo;A dream doesn't need permission, only the will to keep rowing.&rdquo;</span>
+        <span class="speaker">— The Captain</span>
+      </div>
+
+      <div class="demo-companion" id="demoCompanion">
+        <img src="assets/companion.svg" alt="" />
+      </div>
+    </div>
+
+    <div class="demo-controls reveal">
+      <button class="btn btn-ghost" id="btnHat" type="button">🎩 Play hat transition</button>
+      <button class="btn btn-ghost" id="btnQuote" type="button">💬 Show a quote</button>
+      <button class="btn btn-ghost" id="btnCompanion" type="button">🧭 Wake the companion</button>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What's inside</div>
+      <h2 class="section-title">Five small moments of joy, none of them in your way.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal"><div class="feature-icon">💬</div><h3>Motivational quotes</h3><p>A floating card every 5–60 minutes, with favorites, character filters, and an optional chime.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🎩</div><h3>Straw hat transition</h3><p>Plays on new tabs and tab switches — fast, normal, or cinematic — and never blocks a click.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🧭</div><h3>Chibi companion</h3><p>Eight moods — sitting, sleeping, waving, even running across the screen — never twice in a row.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">📜</div><h3>Daily wisdom</h3><p>One quote a day, in a shareable card you can export as an image.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">⚙️</div><h3>Full settings panel</h3><p>Every interval, every toggle, reduced motion, dark mode — synced across your devices.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🪶</div><h3>Genuinely lightweight</h3><p>Timers live in the background, not per tab. Nothing renders while your tab is hidden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="crew">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">The crew</div>
+      <h2 class="section-title">Eight voices, one for every mood.</h2>
+      <p class="section-sub">Hover a badge for a line from that voice. Filter by any of them in the extension's settings.</p>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+  </div>
+</section>
+
+<section id="map" class="map-section">
+  <div class="map-wrap">
+    <img class="map-bg reveal" src="assets/archipelago.svg" alt="An original stylized archipelago" />
+    <img class="map-compass" src="assets/compass.svg" alt="" />
+    <div class="map-content container">
+      <div class="eyebrow">Where we're sailing next</div>
+      <h2 class="section-title">The roadmap, charted as islands.</h2>
+    </div>
+
+    <div class="island-marker" style="left: 15%; top: 25%;">
+      <div class="island-dot"></div>
+      <div class="island-label"><span class="status">Shipped</span>Quotes &amp; companion</div>
+    </div>
+    <div class="island-marker" style="left: 39%; top: 55%;">
+      <div class="island-dot"></div>
+      <div class="island-label"><span class="status">Shipped</span>Daily wisdom</div>
+    </div>
+    <div class="island-marker" style="left: 63%; top: 23%;">
+      <div class="island-dot"></div>
+      <div class="island-label"><span class="status">Charting</span>Achievements</div>
+    </div>
+    <div class="island-marker" style="left: 84%; top: 55%;">
+      <div class="island-dot"></div>
+      <div class="island-label"><span class="status">Charting</span>New tab dashboard</div>
+    </div>
+    <div class="island-marker" style="left: 52%; top: 78%;">
+      <div class="island-dot"></div>
+      <div class="island-label"><span class="status">Rumored</span>Seasonal themes</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Questions</div>
+      <h2 class="section-title">Before you set sail</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>Does this collect my browsing data?</summary>
+        <p>No. The extension doesn't read, log, or transmit anything from the pages you visit. It only stores your own settings (which features are on, your chosen intervals, favorited quotes) using Chrome's built-in sync storage. See the full <a href="privacy.html">Privacy Policy</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Will it slow down my browser?</summary>
+        <p>Timers are scheduled once in the background, not per tab, and nothing renders while a tab is hidden. Bundles are a few kilobytes each.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I turn off the animations?</summary>
+        <p>Yes — every feature has its own toggle, plus a dedicated "Reduce motion" setting that also respects your OS-level motion preference automatically.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I customize the quotes?</summary>
+        <p>Yes, the quote bank is a plain data file — swap in your own lines and rebuild.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is this affiliated with any anime studio or publisher?</summary>
+        <p>No. This is an independent, adventure-themed fan project with original artwork and original writing. It isn't affiliated with, endorsed by, or sponsored by any studio, publisher, or rights holder.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%;">
+    <div class="footer-brand"><img src="assets/hat.svg" alt="" /> Grand Line Companion</div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" target="_blank" rel="noopener">Chrome Web Store</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/crew.js"></script>
+</body>
+</html>

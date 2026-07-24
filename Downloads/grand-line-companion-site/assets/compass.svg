@@ -1,0 +1,21 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="compassFace" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#F5E6C8"/>
+      <stop offset="100%" stop-color="#C9A227"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="92" fill="#0B2545" stroke="#C9A227" stroke-width="4"/>
+  <circle cx="100" cy="100" r="74" fill="url(#compassFace)" stroke="#7A5A1E" stroke-width="2"/>
+  <g stroke="#7A5A1E" stroke-width="1.5" opacity="0.6">
+    <line x1="100" y1="30" x2="100" y2="46"/>
+    <line x1="100" y1="154" x2="100" y2="170"/>
+    <line x1="30" y1="100" x2="46" y2="100"/>
+    <line x1="154" y1="100" x2="170" y2="100"/>
+  </g>
+  <!-- floating needle housing, tilted, evoking a hand-held nav device without copying any specific design -->
+  <g transform="translate(100 100) rotate(-18)">
+    <path d="M0 -46 L9 0 L0 46 L-9 0 Z" fill="#B33A3A" stroke="#5A1F1F" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="7" fill="#0B2545" stroke="#C9A227" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Grand Line Companion</title>
+<link rel="icon" href="assets/hat.svg" />
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><img src="assets/hat.svg" alt="" /> Grand Line Companion</div>
+  <div class="nav-links"><a href="index.html">Home</a></div>
+  <a class="nav-cta" href="#" target="_blank" rel="noopener">Add to Chrome</a>
+</nav>
+
+<main class="policy">
+  <a class="back-link" href="index.html">&larr; Back to home</a>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: July 18, 2026</p>
+
+  <p>Grand Line Companion ("the extension") is a browser companion that shows animations, quote cards, and a small character overlay while you browse. This policy explains exactly what data the extension touches, in plain language.</p>
+
+  <h2>The short version</h2>
+  <p>The extension does not collect, transmit, sell, or share any of your personal data, browsing history, or page content. Everything it stores stays on your device (and, if you're signed into Chrome, synced privately through your own Google account) — it never reaches our servers, because we don't have any.</p>
+
+  <h2>What the extension stores, and why</h2>
+  <ul>
+    <li><strong>Your settings</strong> — which features are enabled, your chosen intervals, hat animation speed, dark mode, reduced motion, sound, and character filter.</li>
+    <li><strong>Favorited quotes</strong> — the IDs of quotes you've starred, so they persist between sessions.</li>
+    <li><strong>Daily wisdom tracking</strong> — the date the daily card was last shown, so it only appears once per day.</li>
+  </ul>
+  <p>All of this is stored using Chrome's built-in <code>chrome.storage.sync</code> API. It is not readable by any website, by us, or by anyone other than you signed into your own Chrome profile.</p>
+
+  <h2>What the extension does <em>not</em> do</h2>
+  <ul>
+    <li>It does not read, log, or transmit the content of pages you visit.</li>
+    <li>It does not track your browsing history.</li>
+    <li>It does not use cookies, analytics, or third-party trackers.</li>
+    <li>It does not send any data to an external server — there is no backend.</li>
+    <li>It does not load or execute remote code; everything that runs is packaged inside the extension itself.</li>
+  </ul>
+
+  <h2>Why the extension requests the permissions it does</h2>
+  <ul>
+    <li><strong>Storage</strong> — required to save and sync the settings and favorites listed above between your sessions and devices.</li>
+    <li><strong>Alarms</strong> — required to schedule the quote and companion timers efficiently in the background, instead of running a separate timer on every open tab.</li>
+    <li><strong>Host permission (all http/https pages)</strong> — required so the visual overlay (the animations and cards) can be displayed consistently on whichever page you happen to be browsing. The content script that runs on each page only builds and displays this overlay; it does not read or modify the page's own content or data.</li>
+  </ul>
+
+  <h2>Children's privacy</h2>
+  <p>The extension is not directed at children and does not knowingly collect any information from anyone, regardless of age, because it does not collect information from anyone at all.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy ever changes — for example, if a future version adds a genuinely new capability — we'll update this page and the "Last updated" date above before that version is published.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy or the extension's data practices can be sent to <a href="mailto:hello@example.com">hello@example.com</a>. Replace this with your real support address before publishing.</p>
+</main>
+
+</body>
+</html>

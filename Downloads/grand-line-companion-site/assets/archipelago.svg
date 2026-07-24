@@ -1,0 +1,31 @@
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B2545"/>
+      <stop offset="100%" stop-color="#08182E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#seaGrad)"/>
+
+  <g opacity="0.5" stroke="#C9A227" stroke-width="1" fill="none">
+    <path d="M0 120 Q150 100 300 120 T600 120 T900 120 T1200 120"/>
+    <path d="M0 260 Q150 240 300 260 T600 260 T900 260 T1200 260"/>
+    <path d="M0 420 Q150 400 300 420 T600 420 T900 420 T1200 420"/>
+  </g>
+
+  <!-- islands (soft blobs, generic, no landmarks) -->
+  <g fill="#2F6F4E" opacity="0.9">
+    <ellipse cx="180" cy="150" rx="70" ry="34"/>
+    <ellipse cx="470" cy="330" rx="90" ry="40"/>
+    <ellipse cx="760" cy="140" rx="60" ry="30"/>
+    <ellipse cx="1010" cy="330" rx="80" ry="36"/>
+    <ellipse cx="620" cy="470" rx="66" ry="30"/>
+  </g>
+  <g fill="#8A6A26" opacity="0.6">
+    <ellipse cx="180" cy="150" rx="40" ry="18"/>
+    <ellipse cx="470" cy="330" rx="52" ry="22"/>
+    <ellipse cx="760" cy="140" rx="34" ry="16"/>
+    <ellipse cx="1010" cy="330" rx="46" ry="20"/>
+    <ellipse cx="620" cy="470" rx="38" ry="16"/>
+  </g>
+</svg>

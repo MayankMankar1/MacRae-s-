@@ -1,0 +1,36 @@
+<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C24A4A"/>
+      <stop offset="100%" stop-color="#8E2E2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shadow -->
+  <ellipse cx="80" cy="148" rx="44" ry="8" fill="#0B2545" opacity="0.25"/>
+
+  <!-- crossed legs -->
+  <path d="M46 128 Q80 150 114 128 L108 138 Q80 156 52 138 Z" fill="#2A3B55"/>
+
+  <!-- body / vest -->
+  <path d="M52 92 Q80 78 108 92 L104 130 Q80 140 56 130 Z" fill="url(#bodyGrad)" stroke="#5E1F1F" stroke-width="2"/>
+
+  <!-- arms resting -->
+  <circle cx="46" cy="112" r="9" fill="#E8B98A"/>
+  <circle cx="114" cy="112" r="9" fill="#E8B98A"/>
+
+  <!-- head -->
+  <circle cx="80" cy="70" r="30" fill="#E8B98A" stroke="#B8875A" stroke-width="1.5"/>
+
+  <!-- straw hat, tipped back and relaxed -->
+  <g transform="translate(80 46) rotate(-6)">
+    <ellipse cx="0" cy="6" rx="46" ry="12" fill="#D9B45C" stroke="#7A5A1E" stroke-width="2.5"/>
+    <path d="M-24 4 C-24 -22 -12 -34 0 -34 C12 -34 24 -22 24 4 Z" fill="#EFCB74" stroke="#7A5A1E" stroke-width="2.5"/>
+    <path d="M-26 -4 C-26 -6 26 -6 26 -4 L26 4 C26 8 -26 8 -26 4 Z" fill="#B33A3A"/>
+  </g>
+
+  <!-- closed happy eyes -->
+  <path d="M68 72 q5 5 10 0" fill="none" stroke="#5E3B1E" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M92 72 q5 5 10 0" fill="none" stroke="#5E3B1E" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M74 84 q6 4 12 0" fill="none" stroke="#5E3B1E" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="brimGrad" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#F2D98A"/>
+      <stop offset="65%" stop-color="#D9B45C"/>
+      <stop offset="100%" stop-color="#B8912F"/>
+    </radialGradient>
+    <linearGradient id="crownGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFCB74"/>
+      <stop offset="100%" stop-color="#C79A3E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- brim -->
+  <ellipse cx="120" cy="150" rx="112" ry="34" fill="url(#brimGrad)" stroke="#7A5A1E" stroke-width="3"/>
+  <ellipse cx="120" cy="146" rx="112" ry="34" fill="none" stroke="#8A6A26" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- crown -->
+  <path d="M62 148 C62 90 82 46 120 46 C158 46 178 90 178 148 Z" fill="url(#crownGrad)" stroke="#7A5A1E" stroke-width="3"/>
+  <path d="M74 140 C76 92 92 58 120 58" fill="none" stroke="#A9822F" stroke-width="2" opacity="0.5"/>
+  <path d="M166 140 C164 92 148 58 120 58" fill="none" stroke="#A9822F" stroke-width="2" opacity="0.5"/>
+
+  <!-- red band -->
+  <path d="M64 132 C64 122 90 116 120 116 C150 116 176 122 176 132 L176 148 C176 158 150 152 120 152 C90 152 64 158 64 148 Z" fill="#B33A3A" stroke="#7A1F1F" stroke-width="2.5"/>
+</svg>

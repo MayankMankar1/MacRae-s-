@@ -1,0 +1,38 @@
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9B45C"/>
+      <stop offset="100%" stop-color="#8A6A26"/>
+    </linearGradient>
+    <linearGradient id="sailGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5E6C8"/>
+      <stop offset="100%" stop-color="#D9C79A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- hull -->
+  <path d="M40 176 L380 176 L350 220 Q210 236 70 220 Z" fill="url(#hullGrad)" stroke="#5A431A" stroke-width="3"/>
+  <path d="M40 176 L380 176" stroke="#5A431A" stroke-width="3"/>
+  <ellipse cx="60" cy="150" rx="14" ry="22" fill="#E8B98A" stroke="#5A431A" stroke-width="2"/>
+
+  <!-- deck rail -->
+  <path d="M46 176 L374 176 L364 160 L56 160 Z" fill="#B8912F" stroke="#5A431A" stroke-width="2"/>
+
+  <!-- masts -->
+  <rect x="128" y="30" width="6" height="146" fill="#6b4f22"/>
+  <rect x="266" y="46" width="6" height="130" fill="#6b4f22"/>
+
+  <!-- main sail -->
+  <path d="M134 40 C190 44 200 96 134 120 Z" fill="url(#sailGrad)" stroke="#8A6A26" stroke-width="2"/>
+  <path d="M128 40 C78 46 66 96 128 120 Z" fill="url(#sailGrad)" stroke="#8A6A26" stroke-width="2"/>
+
+  <!-- fore sail -->
+  <path d="M272 54 C312 58 320 102 272 122 Z" fill="url(#sailGrad)" stroke="#8A6A26" stroke-width="2"/>
+  <path d="M266 54 C232 58 224 102 266 122 Z" fill="url(#sailGrad)" stroke="#8A6A26" stroke-width="2"/>
+
+  <!-- flag -->
+  <path d="M134 30 L164 38 L134 46 Z" fill="#B33A3A" stroke="#5A431A" stroke-width="1.5"/>
+
+  <!-- waterline glow -->
+  <ellipse cx="210" cy="222" rx="150" ry="10" fill="#0B2545" opacity="0.35"/>
+</svg>
