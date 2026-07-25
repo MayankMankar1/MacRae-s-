@@ -34,6 +34,18 @@ function corsHeaders(origin) {
   };
 }
 
+// TEMPORARY — remove this once CORS is confirmed working. Extension IDs
+// aren't secret (they're visible in the Web Store URL anyway), so this is
+// safe to expose briefly, but delete it once debugging is done.
+export async function GET() {
+  const raw = process.env.ALLOWED_EXTENSION_ORIGIN || null;
+  const parsed = (raw || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return Response.json({ raw, parsed, dodoEnv: process.env.DODO_ENV || null });
+}
+
 export async function OPTIONS(request) {
   const origin = request.headers.get("origin") || "";
   return new Response(null, { status: 204, headers: corsHeaders(origin) });
